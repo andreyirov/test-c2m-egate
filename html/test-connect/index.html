@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Тест подключения — c2m-egate.ru</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #0f1419;
+      --card: #1a2332;
+      --text: #e7eef8;
+      --muted: #8b9cb3;
+      --ok: #3dd68c;
+      --accent: #5b9fd4;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f4f6f9;
+        --card: #fff;
+        --text: #1a2332;
+        --muted: #5c6b7f;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 2rem;
+      max-width: 28rem;
+      width: 100%;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+      border: 1px solid rgba(127, 155, 191, 0.2);
+    }
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--ok);
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--ok);
+      box-shadow: 0 0 0 3px rgba(61, 214, 140, 0.35);
+    }
+    dl {
+      margin: 0;
+      display: grid;
+      gap: 0.75rem;
+    }
+    dt {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    dd {
+      margin: 0.15rem 0 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9rem;
+      word-break: break-all;
+    }
+    .hint {
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(127, 155, 191, 0.25);
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Тест подключения</h1>
+    <p class="status"><span class="dot" aria-hidden="true"></span> Соединение установлено</p>
+    <dl>
+      <div>
+        <dt>Хост</dt>
+        <dd id="host">—</dd>
+      </div>
+      <div>
+        <dt>Протокол</dt>
+        <dd id="proto">—</dd>
+      </div>
+      <div>
+        <dt>Время в браузере</dt>
+        <dd id="time">—</dd>
+      </div>
+    </dl>
+    <p class="hint">
+      Если вы видите эту страницу по адресу
+      <a href="/test-connect/">/test-connect/</a>, значит nginx отдаёт статику и маршрут настроен верно.
+    </p>
+  </main>
+  <script>
+    document.getElementById("host").textContent = location.host || "—";
+    document.getElementById("proto").textContent = location.protocol.replace(":", "") || "—";
+    function tick() {
+      document.getElementById("time").textContent = new Date().toLocaleString("ru-RU");
+    }
+    tick();
+    setInterval(tick, 1000);
+  </script>
+</body>
+</html>
