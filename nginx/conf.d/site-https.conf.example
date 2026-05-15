@@ -35,6 +35,14 @@ server {
         index index.html;
     }
 
+    location = /test-http {
+        return 301 http://$host/test-http/;
+    }
+
+    location /test-http/ {
+        return 301 http://$host$request_uri;
+    }
+
     location / {
         return 404;
     }
@@ -55,6 +63,15 @@ server {
 
     location /test-connect/ {
         return 301 https://$host$request_uri;
+    }
+
+    location = /test-http {
+        return 301 http://$host/test-http/;
+    }
+
+    location /test-http/ {
+        alias /usr/share/nginx/html/test-http/;
+        index index.html;
     }
 
     location / {
